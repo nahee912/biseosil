@@ -575,8 +575,8 @@
       </div>
     </div>
     <div class="today">
-      <strong>11월 30일 월요일</strong>
-      <span>지금 <b id="clock">--:--</b> · 캘린더 13:07 기준</span>
+      <strong id="todayLabel">12월 1일 화요일</strong>
+      <span>지금 <b id="clock">--:--</b> · 캘린더 <span id="dataStampShort">12/1 08:42</span></span>
     </div>
   </header>
 
@@ -627,9 +627,9 @@
           <span class="badge warn">확인 2</span>
         </div>
         <ul class="mini">
-          <li><span class="lead">오늘</span><span><b>태권도</b> 15:00 · <b>토모</b> 18:00</span></li>
-          <li><span class="lead">12/4</span><span><b>소마</b> 15:00–16:00</span></li>
-          <li><span class="lead">이번 주</span><span>일정 4건 · 확인 대기 2건</span></li>
+          <li><span class="lead">오늘</span><span id="hqToday">불러오는 중…</span></li>
+          <li><span class="lead">다음</span><span id="hqNext">—</span></li>
+          <li><span class="lead">이번 주</span><span id="hqWeek">—</span></li>
           <li><span class="lead">폴리</span><span>🏫 임서원 · <b>새 알림장·숙제 없음</b> · 18:00 점검</span></li>
         </ul>
         <div class="team-foot">
@@ -701,9 +701,9 @@
     <div class="sec">
       <div class="sec-head">
         <h2>이번 주 캘린더</h2>
-        <span class="meta">11/30 – 12/6 · nahee912@gmail.com<span class="only-mobile"> · 옆으로 넘겨 보세요</span></span>
+        <span class="meta"><span id="weekRange1">11/30 – 12/6</span> · nahee912@gmail.com<span class="only-mobile"> · 옆으로 넘겨 보세요</span></span>
       </div>
-      <div class="span-event">
+      <div class="span-event" id="spanEvents">
         <b>전동커튼</b>
         <span>12/1(화) 08:00 → 12/6(일) 09:00 · 여러 날 이어지는 일정</span>
         <span class="chip wait">색상 미지정</span>
@@ -725,7 +725,7 @@
     <div class="sec" id="polySec">
       <div class="sec-head">
         <h2>🏫 폴리어학원 <span class="chip ok">새 소식 없음</span></h2>
-        <span class="meta">13:52 확인</span>
+        <span class="meta">11/30 13:52 확인</span>
       </div>
       <div class="poly card">
         <div class="poly-head">
@@ -887,7 +887,7 @@
     <div class="sec">
       <div class="sec-head">
         <h2>주간 발행 슬롯</h2>
-        <span class="meta">11/30 – 12/6</span>
+        <span class="meta" id="weekRange2">11/30 – 12/6</span>
       </div>
       <div class="slots" id="slots"></div>
       <p class="slots-note" id="slotsNote"></p>
@@ -897,7 +897,7 @@
   </section>
 
   <footer class="foot">
-    <div><b>데이터 기준</b> · 2026-11-30 13:07 KST · 구글 캘린더 <b>nahee912@gmail.com</b> (이번 주 11/30–12/6 실제 일정 4건) · 폴리어학원 13:52 확인</div>
+    <div><b>데이터 기준</b> · <span id="dataStamp">2026-12-01 08:42 KST</span> · 구글 캘린더 <b>nahee912@gmail.com</b> (이번 주 <span id="dataRange">11/30–12/6</span> 실제 일정 <span id="dataCount">3</span>건 · 12/13까지 반영) · 폴리어학원 11/30 13:52 확인</div>
     <div><b>저장</b> · 택배·인스타 기획은 이 기기의 브라우저에만 저장돼요. 인터넷 없이도 열립니다.</div>
   </footer>
 </div>
@@ -975,12 +975,14 @@
 
   var CARRIERS = ['CJ대한통운', '우체국택배', '한진택배', '롯데글로벌로지스', '로젠택배', '쿠팡 로켓배송', 'GS25 반값택배', 'CU 끼리택배', '기타'];
 
-  /* 실제 캘린더에서 읽은 이번 주 일정 (nahee912@gmail.com, 2026-11-30 13:07 조회) */
-  var WEEK_START = { y: 2026, m: 11, d: 30 };
+  /* 실제 캘린더에서 읽은 일정 (nahee912@gmail.com · 2026-12-01 08:42 KST 조회) */
+  var DATA_AT_LABEL = '2026-12-01 08:42';
+  var DATA_AT_SHORT = '12/1 08:42';
+
+  /* days = 하루 안에 끝나는 일정, spans = 여러 날 이어지는 일정 */
   var CAL = {
     days: [
       { iso: '2026-11-30', events: [
-        { time: '15:00–16:00', title: '태권도', owner: 'child' },
         { time: '18:00–19:00', title: '토모', owner: 'child' }
       ] },
       { iso: '2026-12-01', events: [] },
@@ -990,11 +992,50 @@
         { time: '15:00–16:00', title: '소마', owner: 'child' }
       ] },
       { iso: '2026-12-05', events: [] },
-      { iso: '2026-12-06', events: [] }
+      { iso: '2026-12-06', events: [] },
+      { iso: '2026-12-07', events: [
+        { time: '18:00–19:00', title: '토모', owner: 'child' }
+      ] },
+      { iso: '2026-12-08', events: [] },
+      { iso: '2026-12-09', events: [
+        { time: '15:00–16:00', title: '태권도', owner: 'child' }
+      ] },
+      { iso: '2026-12-10', events: [] },
+      { iso: '2026-12-11', events: [
+        { time: '15:00–16:00', title: '소마', owner: 'child' }
+      ] },
+      { iso: '2026-12-12', events: [] },
+      { iso: '2026-12-13', events: [
+        { time: '16:00–17:00', title: '나라차송년파티', owner: 'child' }
+      ] }
+    ],
+    spans: [
+      { title: '전동커튼', owner: 'self', start: '2026-12-01T08:00', end: '2026-12-06T09:00' }
     ]
   };
 
-  var TODAY_ISO = '2026-11-30';
+  /* 앱에 담아 둔 일정의 마지막 날 (주간 보기 안내용) */
+  var CAL_COVERAGE = (function () {
+    var last = '';
+    var i;
+    for (i = 0; i < CAL.days.length; i++) if (CAL.days[i].iso > last) last = CAL.days[i].iso;
+    for (i = 0; i < CAL.spans.length; i++) {
+      var e = CAL.spans[i].end.slice(0, 10);
+      if (e > last) last = e;
+    }
+    return last ? mdText(last) : '';
+  }());
+
+  /* 오늘 날짜와 이번 주는 기기 시각에서 계산한다 (고정값 아님) */
+  function mondayOf(base) {
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    var dow = d.getDay();
+    d.setDate(d.getDate() - (dow === 0 ? 6 : dow - 1));
+    return d;
+  }
+
+  var TODAY_ISO = isoOf(new Date());
+  var WEEK_START = mondayOf(new Date());
 
   var DONE_ITEMS = [
     {
@@ -1207,7 +1248,7 @@
   function thisWeek() {
     var out = [];
     for (var i = 0; i < 7; i++) {
-      var dt = new Date(WEEK_START.y, WEEK_START.m - 1, WEEK_START.d + i);
+      var dt = new Date(WEEK_START.getFullYear(), WEEK_START.getMonth(), WEEK_START.getDate() + i);
       var iso = isoOf(dt);
       var day = null;
       for (var j = 0; j < CAL.days.length; j++) {
@@ -1228,6 +1269,159 @@
   function visibleEvents(ev) {
     if (ui.owner === 'all') return ev;
     return ev.owner === ui.owner;
+  }
+
+  /* ---------------- 날짜 · 오늘 일정 (상단 요약) ---------------- */
+
+  function hhmm(v) { return String(v || '').slice(11, 16); }
+  function mdText(iso) { var p = parseISO(iso); return p ? (p.m + '/' + p.d) : ''; }
+  function mdwText(iso) { var p = parseISO(iso); return p ? (p.m + '/' + p.d + '(' + p.w + ')') : ''; }
+
+  /* 하루 안에 끝나는 일정 + 그날 진행 중인 기간 일정 */
+  function eventsOnDay(iso) {
+    var out = [];
+    var i, j;
+    for (i = 0; i < CAL.days.length; i++) {
+      if (CAL.days[i].iso !== iso) continue;
+      var evs = CAL.days[i].events;
+      for (j = 0; j < evs.length; j++) {
+        out.push({ sort: evs[j].time.slice(0, 5), title: evs[j].title, owner: evs[j].owner, timeText: evs[j].time });
+      }
+    }
+    for (i = 0; i < CAL.spans.length; i++) {
+      var sp = CAL.spans[i];
+      var s = sp.start.slice(0, 10), e = sp.end.slice(0, 10);
+      if (iso < s || iso > e) continue;
+      var isStart = (iso === s);
+      out.push({
+        sort: isStart ? sp.start.slice(11, 16) : '00:00',
+        title: sp.title,
+        owner: sp.owner,
+        timeText: isStart
+          ? (hhmm(sp.start) + ' 시작 · ' + mdText(e) + ' ' + hhmm(sp.end) + '까지')
+          : (mdText(e) + ' ' + hhmm(sp.end) + '까지 진행')
+      });
+    }
+    out.sort(function (a, b) { return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; });
+    return out;
+  }
+
+  /* 오늘 이후 가장 가까운 일정 */
+  function nextEventAfter(iso) {
+    var best = null;
+    var i, j;
+    for (i = 0; i < CAL.days.length; i++) {
+      var d = CAL.days[i];
+      if (d.iso <= iso) continue;
+      for (j = 0; j < d.events.length; j++) {
+        var ev = d.events[j];
+        var t = ev.time.slice(0, 5);
+        if (!best || d.iso < best.iso || (d.iso === best.iso && t < best.time)) {
+          best = { iso: d.iso, time: t, timeText: ev.time, title: ev.title };
+        }
+      }
+    }
+    for (i = 0; i < CAL.spans.length; i++) {
+      var sp = CAL.spans[i];
+      var s = sp.start.slice(0, 10);
+      if (s <= iso) continue;
+      var t2 = sp.start.slice(11, 16);
+      if (!best || s < best.iso || (s === best.iso && t2 < best.time)) {
+        best = {
+          iso: s, time: t2, title: sp.title,
+          timeText: t2 + ' 시작 · ' + mdText(sp.end.slice(0, 10)) + ' ' + hhmm(sp.end) + '까지'
+        };
+      }
+    }
+    return best;
+  }
+
+  /* 이번 주(월~일) 일정 수 — 기간 일정은 한 건으로 센다 */
+  function weekEventCount() {
+    var startIso = isoOf(WEEK_START);
+    var endDate = new Date(WEEK_START.getFullYear(), WEEK_START.getMonth(), WEEK_START.getDate() + 6);
+    var endIso = isoOf(endDate);
+    var n = 0, i, j;
+    for (i = 0; i < CAL.days.length; i++) {
+      var d = CAL.days[i];
+      if (d.iso < startIso || d.iso > endIso) continue;
+      n += d.events.length;
+    }
+    for (i = 0; i < CAL.spans.length; i++) {
+      var s = CAL.spans[i].start.slice(0, 10), e = CAL.spans[i].end.slice(0, 10);
+      if (s <= endIso && e >= startIso) n += 1;
+    }
+    return n;
+  }
+
+  function weekRangeText() {
+    var endDate = new Date(WEEK_START.getFullYear(), WEEK_START.getMonth(), WEEK_START.getDate() + 6);
+    return mdText(isoOf(WEEK_START)) + ' – ' + mdText(isoOf(endDate));
+  }
+
+  /* 여러 날 이어지는 일정 띠 — 이번 주에 걸친 것만 보여 준다 */
+  function renderSpanEvents() {
+    var box = $('#spanEvents');
+    if (!box) return;
+    var startIso = isoOf(WEEK_START);
+    var endDate = new Date(WEEK_START.getFullYear(), WEEK_START.getMonth(), WEEK_START.getDate() + 6);
+    var endIso = isoOf(endDate);
+    var html = '';
+    for (var i = 0; i < CAL.spans.length; i++) {
+      var sp = CAL.spans[i];
+      var s = sp.start.slice(0, 10), e = sp.end.slice(0, 10);
+      if (s > endIso || e < startIso) continue;
+      html += '<b>' + esc(sp.title) + '</b>' +
+        '<span>' + esc(mdwText(s) + ' ' + hhmm(sp.start)) + ' → ' + esc(mdwText(e) + ' ' + hhmm(sp.end)) + ' · 여러 날 이어지는 일정</span>' +
+        '<span class="chip wait">색상 미지정</span>';
+    }
+    box.innerHTML = html;
+    box.style.display = html ? '' : 'none';
+  }
+
+  /* 상단 날짜 헤더·주간 범위·데이터 기준 */
+  function renderTodayHeader() {
+    var d = new Date();
+    var label = $('#todayLabel');
+    if (label) label.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS[d.getDay()] + '요일';
+    var short = $('#dataStampShort');
+    if (short) short.textContent = DATA_AT_SHORT;
+    var long = $('#dataStamp');
+    if (long) long.textContent = DATA_AT_LABEL + ' KST';
+    var range = weekRangeText();
+    var r1 = $('#weekRange1'), r2 = $('#weekRange2'), r3 = $('#dataRange'), r4 = $('#dataCount');
+    if (r1) r1.textContent = range;
+    if (r2) r2.textContent = range;
+    if (r3) r3.textContent = range.replace(/ – /g, '–');
+    if (r4) r4.textContent = String(weekEventCount());
+  }
+
+  /* 본부 개요 카드의 오늘 · 다음 · 이번 주 줄 */
+  function renderHqSchedule() {
+    var box = $('#hqToday');
+    if (box) {
+      var today = eventsOnDay(TODAY_ISO);
+      if (!today.length) {
+        box.innerHTML = '등록된 일정이 없어요';
+      } else {
+        var parts = [];
+        for (var i = 0; i < today.length; i++) {
+          parts.push('<b>' + esc(today[i].title) + '</b> ' + esc(today[i].timeText));
+        }
+        box.innerHTML = parts.join(' · ');
+      }
+    }
+
+    var nextBox = $('#hqNext');
+    if (nextBox) {
+      var nx = nextEventAfter(TODAY_ISO);
+      nextBox.innerHTML = nx
+        ? ('<b>' + esc(nx.title) + '</b> ' + esc(mdwText(nx.iso) + ' ' + nx.timeText))
+        : '예정된 일정이 없어요';
+    }
+
+    var weekBox = $('#hqWeek');
+    if (weekBox) weekBox.textContent = '일정 ' + weekEventCount() + '건 · 확인 대기 ' + PENDING.length + '건';
   }
 
   /* ---------------- renderers ---------------- */
@@ -1298,10 +1492,12 @@
     var days = thisWeek();
     var html = '';
     var anyVisible = false;
+    var anyEvent = false;
 
     for (var i = 0; i < days.length; i++) {
       var day = days[i];
       var evs = day.events.filter(visibleEvents);
+      if (day.events.length) anyEvent = true;
       if (evs.length) anyVisible = true;
       var cls = 'day' + (day.iso === TODAY_ISO ? ' is-today' : '') + (day.isSunday ? ' is-weekend' : '');
       var body = '';
@@ -1326,6 +1522,14 @@
       html += '<div class="day week-empty">' +
         (ui.owner === 'self' ? '이번 주에는 희영님 일정이 없어요.<br>모두 아이 일정이라 주황색으로 보여요.' : '이번 주에 표시할 일정이 없어요.') +
         '</div>';
+    }
+
+    /* 앱에 담아 둔 일정 범위를 넘어선 주 — 맨 앞에 안내 */
+    if (!anyEvent) {
+      html = '<div class="day week-empty" style="grid-column:1/-1">' +
+        esc(weekRangeText()) + ' 주간은 아직 앱에 담기지 않았어요.<br>' +
+        '지금은 ' + esc(CAL_COVERAGE) + '까지 일정이 들어 있어요.' +
+        '</div>' + html;
     }
 
     grid.innerHTML = html;
@@ -1957,9 +2161,20 @@
   /* ---------------- clock ---------------- */
 
   function tick() {
+    var d = new Date();
+    var iso = isoOf(d);
+    var todayChanged = (iso !== TODAY_ISO);
+    if (todayChanged) {
+      TODAY_ISO = iso;
+      WEEK_START = mondayOf(d);
+      renderTodayHeader();
+      renderWeek();
+      renderSpanEvents();
+      renderSlots();
+      renderHqSchedule();
+    }
     var el = $('#clock');
     if (!el) return;
-    var d = new Date();
     el.textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
@@ -1968,6 +2183,9 @@
   function boot() {
     fillCarriers();
     fillStatusOptions();
+    renderTodayHeader();
+    renderHqSchedule();
+    renderSpanEvents();
     renderSummary();
     renderPending();
     renderDone();
