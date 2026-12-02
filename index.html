@@ -513,6 +513,9 @@
   .post h4{font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
   .post-sub{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .post-cap{font-size:11px;color:var(--ink-2);margin-top:5px;letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .post-hook{font-size:11px;font-weight:700;color:#8A5A17;background:#FCF2DF;border:1px solid #EFDFC0;border-radius:7px;padding:4px 7px;margin-top:5px;letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .post-extra{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .post-extra span{font-size:10px;font-weight:700;color:var(--teal-ink);background:#EAF5F2;border-radius:6px;padding:1px 6px;letter-spacing:-.01em}
   .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
   .tag{font-size:10px;color:var(--violet-ink);background:#F5F2FD;border-radius:6px;padding:1px 6px;letter-spacing:-.01em}
   .col-empty{font-size:11px;color:#C0B3A2;text-align:center;padding:11px 4px;border:1px dashed var(--brown-line);border-radius:11px}
@@ -927,6 +930,18 @@
         <label for="fTags">해시태그</label>
         <input id="fTags" name="hashtags" type="text" maxlength="120" placeholder="예) #육아일상 #아침루틴">
       </div>
+      <div class="field">
+        <label for="fHook">릴스 후킹 문구</label>
+        <input id="fHook" name="hook" type="text" maxlength="120" placeholder="예) 학원비 140만원, 다음 달 할인 0원?">
+      </div>
+      <div class="field">
+        <label for="fScript">20초 컷 구성</label>
+        <textarea id="fScript" name="script" maxlength="1200" style="min-height:78px" placeholder="0–3초 훅 / 3–7초 문제 / 7–13초 카드 소개 / 13–20초 CTA"></textarea>
+      </div>
+      <div class="field">
+        <label for="fCards">추천 카드 요약</label>
+        <textarea id="fCards" name="cards" maxlength="1600" style="min-height:78px" placeholder="한 줄에 카드 하나씩 정리"></textarea>
+      </div>
       <div class="row2">
         <div class="field">
           <label for="fDue">예정일</label>
@@ -1118,6 +1133,56 @@
     ];
   }
 
+  /* 나중에 추가된 기획안 — 이미 저장된 데이터가 있어도 이 ID만 한 번 합쳐 넣는다 */
+  var ADDED_POSTS = [
+    {
+      id: 'plan-2026-12-hagwon-cards',
+      sample: false,
+      status: 'ready',
+      due: '',
+      title: '학원비 실적 인정 카드 TOP 3 + 대한항공 마일리지 조합',
+      topic: '학원비 내는 학부모 · 카드 비교 · 신한카드 Edu 주의',
+      hook: '학원비 140만원, 다음 달 할인 0원?',
+      script: '0–3초 후킹: \u201C학원비 140만원, 다음 달 할인 0원?\u201D\n3–7초 문제: 할인받은 학원비는 전월실적에서 빠진다 → 신한카드 Edu의 함정\n7–13초 TOP 3: IBK포인트 3.3% · 롯데 디지로카 2% · 현대 ZERO Up 1.6%\n13–17초 반전: 생활비 150만은 대한항공 마일리지 조합으로 (연 1.8~2.7만 마일)\n17–20초 CTA: 저장 + 댓글 \u2018카드\u2019',
+      cards: '1위 IBK포인트(신용) — 연회비 2.1~2.2만 · 전월 50만↑ 건당 100만↑ 3.3%(월 최대 5만P) · 학원비 전월실적 포함 · 월 4.6~5만(연 약 54만)\n2위 롯데 디지로카 Las Vegas — 연회비 2만 · 무실적 · 건당 50만↑ 2%(월 10만 한도) · 월 2.8~4만(연 36.4만)\n3위 현대카드 ZERO Up — 연회비 3만 · 무실적·무제한 · 학원·유치원 10만↑ 1.6% · 월 2.2~3.2만(연 27.7만)\n주의 신한카드 Edu — 연회비 2만 · 전월 50만 5% / 100만 7% / 150만 10%(월 최대 5만, 결제건수 2~4건 최대 5천원 추가) · 관리비 자동이체 월 5천원 캐시백(관리비는 실적 인정) · 단, 할인받은 학원비는 전월실적 제외 → 학원비만 긁으면 실적 0원, 다음 달부터 할인 0원 · 생활비·관리비를 월 50~150만 함께 쓰는 분만 추천',
+      caption: '학원비 140만원, 카드만 바꿔도 연 27~54만원 차이가 납니다.\n\n핵심은 두 가지예요. 학원비가 전월실적에 포함되는 카드인지, 그리고 할인받은 학원비가 실적에서 빠지는 카드인지.\n\n신한카드 Edu는 10% 할인으로 많이 보이지만, 할인받은 학원비 결제액은 전월 실적에서 제외돼요. 학원비만 이 카드로 긁으면 실적 0원 → 다음 달부터 할인 0원이 됩니다.\n\n그래서 학원비는 IBK포인트·롯데 디지로카·현대 ZERO Up 같은 실적 인정 카드로, 생활비 150만원은 대한항공 마일리지 카드로 나눠 쓰는 조합을 정리했어요.\n\n저장해 두고 카드 갈아탈 때 꺼내 보세요. 댓글에 \u2018카드\u2019 남기면 정리본 보내드려요.',
+      hashtags: '#학원비카드 #신한카드Edu #카드혜택 #대한항공마일리지 #육아비용'
+    }
+  ];
+  var ADDED_KEY = KEY + '.added';
+
+  function seenAdditions() {
+    try {
+      var v = JSON.parse(store.getItem(ADDED_KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+
+  function mergeAdditions(posts) {
+    var seen = seenAdditions();
+    var added = [];
+    for (var i = 0; i < ADDED_POSTS.length; i++) {
+      var add = ADDED_POSTS[i];
+      if (seen.indexOf(add.id) !== -1) continue;
+      var exists = false;
+      for (var j = 0; j < posts.length; j++) if (posts[j].id === add.id) { exists = true; break; }
+      if (!exists) posts.push(clonePost(add));
+      added.push(add.id);
+    }
+    if (added.length) {
+      try { store.setItem(ADDED_KEY, JSON.stringify(seen.concat(added))); } catch (e) {}
+    }
+    return posts;
+  }
+
+  function clonePost(p) {
+    return {
+      id: p.id, sample: false, status: p.status || 'idea', due: p.due || '',
+      title: p.title, topic: p.topic || '', hook: p.hook || '', script: p.script || '',
+      cards: p.cards || '', caption: p.caption || '', hashtags: p.hashtags || ''
+    };
+  }
+
   /* ---------------- storage ---------------- */
 
   var store = (function () {
@@ -1142,16 +1207,16 @@
 
   function readState() {
     var raw = store.getItem(KEY);
-    if (!raw) return { parcels: [], posts: seedPosts() };
+    if (!raw) return { parcels: [], posts: mergeAdditions(seedPosts()) };
     try {
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') throw new Error('bad');
       return {
         parcels: Array.isArray(parsed.parcels) ? parsed.parcels.filter(validParcel) : [],
-        posts: Array.isArray(parsed.posts) ? parsed.posts.filter(validPost) : seedPosts()
+        posts: mergeAdditions(Array.isArray(parsed.posts) ? parsed.posts.filter(validPost) : seedPosts())
       };
     } catch (e) {
-      return { parcels: [], posts: seedPosts() };
+      return { parcels: [], posts: mergeAdditions(seedPosts()) };
     }
   }
 
@@ -1771,12 +1836,20 @@
         tags += '<span class="tag">' + esc(t) + '</span>';
       }
     }
+    var extra = '';
+    if (p.script) extra += '<span>20초 컷</span>';
+    if (p.cards) {
+      var cardCount = String(p.cards).split('\n').filter(function (line) { return line.trim(); }).length;
+      if (cardCount) extra += '<span>카드 요약 ' + cardCount + '건</span>';
+    }
     return '<article class="post" role="button" tabindex="0" data-post-open="' + esc(p.id) + '" aria-label="' + esc(p.title) + ' 수정">' +
       '<div class="post-top">' + sample + due + '</div>' +
       '<h4>' + esc(p.title) + '</h4>' +
       (p.topic ? '<p class="post-sub">' + esc(p.topic) + '</p>' : '') +
+      (p.hook ? '<p class="post-hook">' + esc(p.hook) + '</p>' : '') +
       (p.caption ? '<p class="post-cap">' + esc(p.caption) + '</p>' : '') +
       (tags ? '<div class="tags">' + tags + '</div>' : '') +
+      (extra ? '<div class="post-extra">' + extra + '</div>' : '') +
       '</article>';
   }
 
@@ -1851,6 +1924,9 @@
       form.elements.topic.value = post.topic || '';
       form.elements.caption.value = post.caption || '';
       form.elements.hashtags.value = post.hashtags || '';
+      form.elements.hook.value = post.hook || '';
+      form.elements.script.value = post.script || '';
+      form.elements.cards.value = post.cards || '';
       form.elements.due.value = post.due || '';
       form.elements.status.value = post.status || 'idea';
       del.style.display = '';
@@ -1887,6 +1963,9 @@
       topic: form.elements.topic.value.trim(),
       caption: form.elements.caption.value.trim(),
       hashtags: form.elements.hashtags.value.trim(),
+      hook: form.elements.hook.value.trim(),
+      script: form.elements.script.value.trim(),
+      cards: form.elements.cards.value.trim(),
       due: form.elements.due.value || '',
       status: form.elements.status.value || 'idea'
     };
@@ -1902,6 +1981,9 @@
             topic: payload.topic,
             caption: payload.caption,
             hashtags: payload.hashtags,
+            hook: payload.hook,
+            script: payload.script,
+            cards: payload.cards,
             due: payload.due,
             status: payload.status
           };
@@ -1917,6 +1999,9 @@
         topic: payload.topic,
         caption: payload.caption,
         hashtags: payload.hashtags,
+        hook: payload.hook,
+        script: payload.script,
+        cards: payload.cards,
         due: payload.due,
         status: payload.status
       });
