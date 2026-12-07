@@ -414,6 +414,11 @@
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   }
   .news-att{font-size:10.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.4}
+  .month-list{display:grid;gap:6px;list-style:none;padding:0;margin:0}
+  .month-list li{display:flex;align-items:flex-start;gap:8px;min-width:0;background:#FFFDF9;border:1px solid var(--line-2);border-radius:11px;padding:7px 9px}
+  .month-list .d{flex:0 0 60px;font-size:10.5px;font-weight:800;color:var(--brown);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.35;padding-top:1px}
+  .month-list .t{flex:1;min-width:0;font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em;line-height:1.42}
+  .month-list .t b{font-weight:800;color:var(--ink)}
   .poly-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:11px;border-top:1px solid var(--line-2)}
   .poly-note{font-size:10.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.45}
   .poly-link{
@@ -634,7 +639,7 @@
           <li><span class="lead">오늘</span><span id="hqToday">불러오는 중…</span></li>
           <li><span class="lead">다음</span><span id="hqNext">—</span></li>
           <li><span class="lead">이번 주</span><span id="hqWeek">—</span></li>
-          <li><span class="lead">폴리</span><span>🏫 임서원 · <b>새 공지 1건</b> · 12/4 18:03 점검</span></li>
+          <li><span class="lead">폴리</span><span>🏫 임서원 · <b>새 공지 1건</b> · 12/7 18:07 점검</span></li>
         </ul>
         <div class="team-foot">
           <button class="link-btn" type="button" data-view="schedule">방 들어가기 →</button>
@@ -725,11 +730,11 @@
       </div>
     </div>
 
-    <!-- 폴리어학원 (임서원 · 중계캠퍼스 · ECP6) — 2026-12-04 18:03 확인 -->
+    <!-- 폴리어학원 (임서원 · 중계캠퍼스 · ECP6) — 2026-12-07 18:07 확인 -->
     <div class="sec" id="polySec">
       <div class="sec-head">
         <h2>🏫 폴리어학원 <span class="chip today">새 공지 1</span></h2>
-        <span class="meta">12/4 18:03 확인</span>
+        <span class="meta">12/7 18:07 확인</span>
       </div>
       <div class="poly card">
         <div class="poly-head">
@@ -747,6 +752,20 @@
             <div class="poly-stat ok"><b>없음</b><span>새 알림장</span></div>
             <div class="poly-stat ok"><b>없음</b><span>숙제</span></div>
             <div class="poly-stat"><b>18:00</b><span>다음 점검</span></div>
+          </div>
+
+          <!-- 12월 주요 일정 (12월 통신문 #268) -->
+          <div>
+            <div class="poly-h">
+              <h4>12월 주요 일정</h4>
+              <span class="meta">12월 통신문 · 12/7</span>
+            </div>
+            <ul class="month-list">
+              <li><span class="d">12/10~11</span><span class="t"><b>STAR Reading Test</b> · 15~30분 · 결과는 POLY Parents App → Academic Report → SR-AR에서 G.E. 확인</span></li>
+              <li><span class="d">12/22~23</span><span class="t"><b>Monthly Progress 시험</b> · Gr.1~Gr.3은 12/22(화)~12/23(수), LX D·GRAD4는 12/22(화)</span></li>
+              <li><span class="d">12/25~1/1</span><span class="t"><b>겨울방학 휴원</b> · 12/25(금) 크리스마스부터, 등원 1/4(월)</span></li>
+              <li><span class="d">11/25~</span><span class="t"><b>12월 세션</b> · 11/25(수) 수업 시작 · 교육비는 신한캠퍼스·POLY 결제 앱·송금으로 납입</span></li>
+            </ul>
           </div>
 
           <!-- 월요일 시간표 -->
@@ -773,11 +792,11 @@
               <span class="meta">최근 3건</span>
             </div>
             <ul class="news">
+              <li><span class="d">12/7</span><span class="t">[ELE] 2026년 12월 통신문</span></li>
               <li><span class="d">12/4</span><span class="t">[ELE] 12월 Monthly Progress 범위 및 일정</span></li>
               <li><span class="d">11/17</span><span class="t">[수상자 안내] 2026년2학기 e-POLY Leaders' Board Round 1</span></li>
-              <li><span class="d">11/6</span><span class="t">[LX C] 11월 Monthly Progress 범위 및 일정</span></li>
             </ul>
-            <p class="news-att">📎 첨부 · ELE Monthly Progress Range_12_December_2026.pdf</p>
+            <p class="news-att">📎 첨부 · 2026 ELE-12월 통신문.pdf · ELE Monthly Progress Range_12_December_2026.pdf</p>
           </div>
 
           <div class="poly-foot">
@@ -902,7 +921,7 @@
   </section>
 
   <footer class="foot">
-    <div><b>데이터 기준</b> · <span id="dataStamp">2026-12-01 08:42 KST</span> · 구글 캘린더 <b>nahee912@gmail.com</b> (이번 주 <span id="dataRange">11/30–12/6</span> 실제 일정 <span id="dataCount">3</span>건 · 12/13까지 반영) · 폴리어학원 12/4 18:03 확인</div>
+    <div><b>데이터 기준</b> · <span id="dataStamp">2026-12-01 08:42 KST</span> · 구글 캘린더 <b>nahee912@gmail.com</b> (이번 주 <span id="dataRange">11/30–12/6</span> 실제 일정 <span id="dataCount">3</span>건 · 12/13까지 반영) · 폴리어학원 12/7 18:07 확인</div>
     <div><b>저장</b> · 택배·인스타 기획은 이 기기의 브라우저에만 저장돼요. 인터넷 없이도 열립니다.</div>
   </footer>
 </div>

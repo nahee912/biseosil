@@ -3,7 +3,7 @@
    - 화면 이동은 네트워크 우선(최신 반영) + 오프라인이면 캐시로 대체
    - 그 밖의 파일은 캐시 우선 + 백그라운드 갱신
 */
-const CACHE_NAME = 'biseosil-pwa-v4';
+const CACHE_NAME = 'biseosil-pwa-v5';
 
 const APP_SHELL = [
   './',
